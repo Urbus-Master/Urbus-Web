@@ -9,7 +9,7 @@ export default (server, darkMode, direction) =>
     () =>
       createTheme({
         typography: {
-          fontFamily: 'Roboto,Segoe UI,Helvetica Neue,Arial,sans-serif',
+          fontFamily: 'Manrope,Inter,Segoe UI,Helvetica Neue,Arial,sans-serif',
         },
         palette: palette(server, darkMode),
         direction,
