@@ -57,4 +57,4 @@ Pendiente de verificar: dev server y revisión visual de la UI montada (el rebra
 
 ## Estado git
 
-Los cambios de branding están **sin commitear** en `urbus-branding` a la espera de revisión. Commit sugerido: `Apply Urbus branding`.
+Cambios de branding **commiteados y pusheados** a `origin/urbus-branding` (commit `94776ee` — "Apply Urbus branding"). Pendiente: revisión y decisión sobre mergear a `mvp-dispositivos-en-movimiento` o mantener como rama independiente.
