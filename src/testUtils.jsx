@@ -13,7 +13,7 @@ import { driversReducer as drivers } from './store/drivers';
 import { maintenancesReducer as maintenances } from './store/maintenances';
 import { calendarsReducer as calendars } from './store/calendars';
 import { LocalizationProvider } from './common/components/LocalizationProvider';
-import AppThemeProvider from './AppThemeProvider';
+import AppThemeProvider from './app/AppThemeProvider';
 
 const reducer = combineReducers({
   errors,

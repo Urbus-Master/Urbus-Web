@@ -2,7 +2,7 @@ import { Snackbar, IconButton } from '@mui/material';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import { useSelector } from 'react-redux';
 import { useRegisterSW } from 'virtual:pwa-register/react';
-import { useTranslation } from './common/components/LocalizationProvider';
+import { useTranslation } from '../common/components/LocalizationProvider';
 
 // Based on https://vite-pwa-org.netlify.app/frameworks/react.html
 const UpdateController = () => {

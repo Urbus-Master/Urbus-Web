@@ -2,18 +2,18 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { Snackbar } from '@mui/material';
-import { devicesActions, sessionActions } from './store';
-import { useCatchCallback, useAsyncTask } from './reactHelper';
-import { snackBarDurationLongMs } from './common/util/duration';
-import alarm from './resources/alarm.mp3';
-import { eventsActions } from './store/events';
-import useFeatures from './common/util/useFeatures';
-import { useAttributePreference } from './common/util/preferences';
+import { devicesActions, sessionActions } from '../store';
+import { useCatchCallback, useAsyncTask } from '../reactHelper';
+import { snackBarDurationLongMs } from '../common/util/duration';
+import alarm from '../resources/alarm.mp3';
+import { eventsActions } from '../store/events';
+import useFeatures from '../common/util/useFeatures';
+import { useAttributePreference } from '../common/util/preferences';
 import {
   handleNativeNotificationListeners,
   nativePostMessage,
-} from './common/components/NativeInterface';
-import fetchOrThrow from './common/util/fetchOrThrow';
+} from '../common/components/NativeInterface';
+import fetchOrThrow from '../common/util/fetchOrThrow';
 
 const logoutCode = 4000;
 
