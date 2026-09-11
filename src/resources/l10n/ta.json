@@ -579,7 +579,6 @@
     "notificatorMail": "Email",
     "notificatorSms": "குறுஞ்சய்தி ",
     "notificatorFirebase": "Push Notification",
-    "notificatorTraccar": "Push Notification",
     "notificatorTelegram": "Telegram",
     "notificatorPushover": "Pushover",
     "notificatorWhatsapp": "WhatsApp",

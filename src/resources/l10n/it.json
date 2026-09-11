@@ -579,7 +579,6 @@
     "notificatorMail": "E-mail",
     "notificatorSms": "SMS",
     "notificatorFirebase": "Notifica push",
-    "notificatorTraccar": "Notifica push",
     "notificatorTelegram": "Telegram",
     "notificatorPushover": "Pushover",
     "notificatorWhatsapp": "WhatsApp",

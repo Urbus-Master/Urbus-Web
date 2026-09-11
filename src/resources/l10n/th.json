@@ -579,7 +579,6 @@
     "notificatorMail": "อีเมล",
     "notificatorSms": "ส่งข้อความ",
     "notificatorFirebase": "การแจ้งเตือนแบบพุช",
-    "notificatorTraccar": "การแจ้งเตือนแบบพุช",
     "notificatorTelegram": "Telegram",
     "notificatorPushover": "Pushover",
     "notificatorWhatsapp": "WhatsApp",

@@ -579,7 +579,6 @@
     "notificatorMail": "E-pasts",
     "notificatorSms": "SMS",
     "notificatorFirebase": "Push Paziņojums",
-    "notificatorTraccar": "Push Paziņojums",
     "notificatorTelegram": "Telegram",
     "notificatorPushover": "Pushover",
     "notificatorWhatsapp": "WhatsApp",

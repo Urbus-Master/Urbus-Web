@@ -579,7 +579,6 @@
     "notificatorMail": "E-post",
     "notificatorSms": "SMS",
     "notificatorFirebase": "Tõuketeavitus",
-    "notificatorTraccar": "Tõuketeavitus",
     "notificatorTelegram": "Telegram",
     "notificatorPushover": "Pushover",
     "notificatorWhatsapp": "WhatsApp",

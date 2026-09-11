@@ -579,7 +579,6 @@
     "notificatorMail": "Email",
     "notificatorSms": "메시지",
     "notificatorFirebase": "Push Notification",
-    "notificatorTraccar": "Push Notification",
     "notificatorTelegram": "텔레그램",
     "notificatorPushover": "Pushover",
     "notificatorWhatsapp": "WhatsApp",

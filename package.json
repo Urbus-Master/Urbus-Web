@@ -1,5 +1,5 @@
 {
-  "name": "traccar",
+  "name": "urbus-tracker-web",
   "version": "6.14.5",
   "type": "module",
   "private": true,
