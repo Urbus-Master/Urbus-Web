@@ -38,15 +38,46 @@ import MotionBar from './components/MotionBar';
 dayjs.extend(relativeTime);
 
 const useStyles = makeStyles()((theme) => ({
-  icon: {
-    width: '25px',
-    height: '25px',
-    filter: 'brightness(0) invert(1)',
+  cardWrapper: {
+    padding: theme.spacing(1, 2), // Padding around the real card space to simulate gap in List
+    boxSizing: 'border-box',
+    width: '100%',
+    height: '100%',
   },
-  batteryText: {
-    fontSize: '0.75rem',
-    fontWeight: 'normal',
-    lineHeight: '0.875rem',
+  card: {
+    display: 'flex',
+    alignItems: 'center',
+    width: '100%',
+    height: '100%',
+    borderRadius: '12px',
+    backgroundColor: theme.palette.background.paper,
+    border: `1px solid ${theme.palette.neutral.main}22`,
+    transition: 'all 0.2s',
+    '&:hover': {
+      borderColor: `${theme.palette.secondary.main}66`,
+      transform: 'translateY(-1px)',
+    },
+  },
+  selectedCard: {
+    backgroundColor: `${theme.palette.secondary.main}1a`,
+    borderColor: theme.palette.secondary.main,
+    '&:hover': {
+      backgroundColor: `${theme.palette.secondary.main}26`,
+      borderColor: theme.palette.secondary.main,
+    },
+  },
+  avatar: {
+    backgroundColor: theme.palette.background.paper,
+    border: `1px solid ${theme.palette.neutral.main}33`,
+  },
+  avatarSelected: {
+    backgroundColor: theme.palette.secondary.main,
+    border: `1px solid ${theme.palette.secondary.main}`,
+  },
+  icon: {
+    width: '20px',
+    height: '20px',
+    filter: 'brightness(0) invert(1)',
   },
   success: {
     color: theme.palette.success.main,
@@ -60,13 +91,24 @@ const useStyles = makeStyles()((theme) => ({
   neutral: {
     color: theme.palette.neutral.main,
   },
-  selected: {
-    backgroundColor: theme.palette.action.selected,
+  primaryText: {
+    fontWeight: 700,
+    color: theme.palette.text.primary,
+    fontSize: '0.95rem',
+  },
+  secondaryText: {
+    color: theme.palette.neutral.main,
+    fontSize: '0.8rem',
+  },
+  actions: {
+    display: 'flex',
+    flexDirection: 'row',
+    gap: '2px', // Tighter spacing for modern look
   },
 }));
 
 const DeviceRow = ({ devices, index, style }) => {
-  const { classes } = useStyles();
+  const { classes, cx } = useStyles();
   const dispatch = useDispatch();
   const t = useTranslation();
 
@@ -105,7 +147,7 @@ const DeviceRow = ({ devices, index, style }) => {
       status = dayjs(item.lastUpdate).fromNow();
     }
     return (
-      <>
+      <span className={classes.secondaryText}>
         {secondaryValue && (
           <>
             {secondaryValue}
@@ -113,21 +155,23 @@ const DeviceRow = ({ devices, index, style }) => {
           </>
         )}
         <span className={classes[getStatusColor(item.status)]}>{status}</span>
-      </>
+      </span>
     );
   };
 
+  const isSelected = selectedDeviceId === item.id;
+
   return (
-    <div style={style}>
+    <div style={style} className={classes.cardWrapper}>
       <ListItemButton
         key={item.id}
         onClick={() => dispatch(devicesActions.selectId(item.id))}
         disabled={!admin && item.disabled}
-        selected={selectedDeviceId === item.id}
-        className={selectedDeviceId === item.id ? classes.selected : null}
+        className={cx(classes.card, isSelected && classes.selectedCard)}
+        disableRipple
       >
         <ListItemAvatar>
-          <Avatar>
+          <Avatar className={isSelected ? classes.avatarSelected : classes.avatar}>
             <img className={classes.icon} src={mapIcons[mapIconKey(item.category)]} alt="" />
           </Avatar>
         </ListItemAvatar>
@@ -139,12 +183,12 @@ const DeviceRow = ({ devices, index, style }) => {
             secondary: Typography,
           }}
           slotProps={{
-            primary: { noWrap: true },
-            secondary: { noWrap: true },
+            primary: { noWrap: true, className: classes.primaryText },
+            secondary: { noWrap: true, className: classes.secondaryText },
           }}
         />
         {position && (
-          <>
+          <div className={classes.actions}>
             {position.attributes.hasOwnProperty('alarm') && (
               <Tooltip title={`${t('eventAlarm')}: ${formatAlarm(position.attributes.alarm, t)}`}>
                 <IconButton size="small">
@@ -158,9 +202,9 @@ const DeviceRow = ({ devices, index, style }) => {
               >
                 <IconButton size="small">
                   {position.attributes.ignition ? (
-                    <EngineIcon width={20} height={20} className={classes.success} />
+                    <EngineIcon width={18} height={18} className={classes.success} />
                   ) : (
-                    <EngineIcon width={20} height={20} className={classes.neutral} />
+                    <EngineIcon width={18} height={18} className={classes.neutral} />
                   )}
                 </IconButton>
               </Tooltip>
@@ -190,7 +234,7 @@ const DeviceRow = ({ devices, index, style }) => {
                 </IconButton>
               </Tooltip>
             )}
-          </>
+          </div>
         )}
       </ListItemButton>
     </div>

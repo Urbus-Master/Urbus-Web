@@ -1,36 +1,48 @@
-import { grey } from '@mui/material/colors';
-
 const validatedColor = (color) => (/^#([0-9A-Fa-f]{3}){1,2}$/.test(color) ? color : null);
+
+// URBUS brand manual v1.0
+const brand = {
+  urbusBlue: '#051450',
+  signalBlue: '#2F6BFF',
+  white: '#FFFFFF',
+  ice: '#F2F4F8',
+  fogGrey: '#8A93A8',
+  routeGreen: '#12B76A',
+  alertAmber: '#F79009',
+  criticalRed: '#F04438',
+};
 
 export default (server, darkMode) => ({
   mode: darkMode ? 'dark' : 'light',
   background: {
-    default: darkMode ? grey[900] : '#F2F4F8',
+    default: darkMode ? brand.urbusBlue : brand.white,
+    paper: darkMode ? '#0A1F6B' : brand.ice,
   },
   primary: {
-    main:
-      validatedColor(server?.attributes?.colorPrimary) || (darkMode ? '#2F6BFF' : '#051450'),
+    main: validatedColor(server?.attributes?.colorPrimary) || brand.urbusBlue,
+    contrastText: brand.white,
   },
   secondary: {
-    main:
-      validatedColor(server?.attributes?.colorSecondary) || '#2F6BFF',
+    main: validatedColor(server?.attributes?.colorSecondary) || brand.signalBlue,
+    contrastText: brand.white,
   },
+  accent: {
+    main: brand.signalBlue,
+  },
+  error: { main: brand.criticalRed },
+  warning: { main: brand.alertAmber },
+  success: { main: brand.routeGreen },
+  info: { main: brand.signalBlue },
   neutral: {
-    main: '#8A93A8',
-  },
-  success: {
-    main: '#12B76A',
-  },
-  warning: {
-    main: '#F79009',
-  },
-  error: {
-    main: '#F04438',
+    main: brand.fogGrey,
   },
   geometry: {
-    main: '#3bb2d0',
+    main: brand.signalBlue,
   },
   alwaysDark: {
-    main: grey[900],
+    main: brand.urbusBlue,
   },
+  text: darkMode
+    ? { primary: brand.white, secondary: brand.fogGrey }
+    : { primary: brand.urbusBlue, secondary: brand.fogGrey },
 });

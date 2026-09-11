@@ -40,6 +40,39 @@ const useStyles = makeStyles()((theme) => ({
     padding: theme.spacing(2),
     gap: theme.spacing(2),
     width: theme.dimensions.drawerWidthTablet,
+    backgroundColor: theme.palette.background.paper,
+    border: `1px solid ${theme.palette.neutral.main}22`,
+  },
+  input: {
+    '& .MuiOutlinedInput-notchedOutline': {
+      borderColor: `${theme.palette.neutral.main}44`,
+      borderRadius: '8px',
+    },
+    '&:hover .MuiOutlinedInput-notchedOutline': {
+      borderColor: `${theme.palette.secondary.main}88`,
+    },
+    '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+      borderColor: theme.palette.secondary.main,
+      borderWidth: '2px',
+    },
+    backgroundColor: theme.palette.background.paper,
+    color: theme.palette.text.primary,
+    borderRadius: '8px',
+  },
+  iconButton: {
+    color: theme.palette.neutral.main,
+    transition: 'color 0.2s',
+    '&:hover': {
+      color: theme.palette.secondary.main,
+      backgroundColor: `${theme.palette.secondary.main}1a`,
+    },
+  },
+  iconButtonActive: {
+    color: theme.palette.secondary.main,
+    backgroundColor: `${theme.palette.secondary.main}26`,
+    '&:hover': {
+      backgroundColor: `${theme.palette.secondary.main}40`,
+    },
   },
 }));
 
@@ -77,10 +110,15 @@ const MainToolbar = ({
     Object.values(devices).filter((d) => d.status === status).length;
 
   return (
-    <Toolbar ref={toolbarRef} className={classes.toolbar}>
-      <IconButton edge="start" onClick={() => setDevicesOpen(!devicesOpen)}>
+    <Toolbar ref={toolbarRef} className={classes.toolbar} disableGutters>
+      <IconButton
+        edge="start"
+        onClick={() => setDevicesOpen(!devicesOpen)}
+        className={devicesOpen ? classes.iconButtonActive : classes.iconButton}
+      >
         {devicesOpen ? <MapIcon /> : <DnsIcon />}
       </IconButton>
+
       <OutlinedInput
         ref={inputRef}
         placeholder={t('sharedSearchDevices')}
@@ -90,7 +128,12 @@ const MainToolbar = ({
         onBlur={() => setDevicesAnchorEl(null)}
         endAdornment={
           <InputAdornment position="end">
-            <IconButton size="small" edge="end" onClick={() => setFilterAnchorEl(inputRef.current)}>
+            <IconButton
+              size="small"
+              edge="end"
+              onClick={() => setFilterAnchorEl(inputRef.current)}
+              className={classes.iconButton}
+            >
               <Badge
                 color="info"
                 variant="dot"
@@ -117,7 +160,12 @@ const MainToolbar = ({
         marginThreshold={0}
         slotProps={{
           paper: {
-            style: { width: `calc(${toolbarRef.current?.clientWidth}px - ${theme.spacing(4)})` },
+            style: {
+              width: `calc(${toolbarRef.current?.clientWidth}px - ${theme.spacing(4)})`,
+              backgroundColor: theme.palette.background.paper,
+              borderRadius: '8px',
+              border: `1px solid ${theme.palette.neutral.main}22`,
+            },
           },
         }}
         elevation={1}
@@ -129,7 +177,10 @@ const MainToolbar = ({
         ))}
         {filteredDevices.length > 3 && (
           <ListItemButton alignItems="center" onClick={() => setDevicesOpen(true)}>
-            <ListItemText primary={t('notificationAlways')} style={{ textAlign: 'center' }} />
+            <ListItemText
+              primary={t('notificationAlways')}
+              style={{ textAlign: 'center', color: theme.palette.secondary.main }}
+            />
           </ListItemButton>
         )}
       </Popover>
@@ -140,6 +191,14 @@ const MainToolbar = ({
         anchorOrigin={{
           vertical: 'bottom',
           horizontal: 'left',
+        }}
+        slotProps={{
+          paper: {
+            style: {
+              backgroundColor: theme.palette.background.paper,
+              borderRadius: '8px',
+            },
+          },
         }}
       >
         <div className={classes.filterPanel}>
@@ -205,14 +264,24 @@ const MainToolbar = ({
           <FormGroup>
             <FormControlLabel
               control={
-                <Checkbox checked={filterMap} onChange={(e) => setFilterMap(e.target.checked)} />
+                <Checkbox
+                  checked={filterMap}
+                  onChange={(e) => setFilterMap(e.target.checked)}
+                  color="secondary"
+                />
               }
               label={t('sharedFilterMap')}
             />
           </FormGroup>
         </div>
       </Popover>
-      <IconButton edge="end" onClick={() => navigate('/settings/device')} disabled={deviceReadonly}>
+
+      <IconButton
+        edge="end"
+        onClick={() => navigate('/settings/device')}
+        disabled={deviceReadonly}
+        className={classes.iconButton}
+      >
         <Tooltip
           open={!deviceReadonly && devicesLoaded && Object.keys(devices).length === 0}
           title={t('deviceRegisterFirst')}

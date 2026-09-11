@@ -1,59 +1,44 @@
-import { useMediaQuery, Paper } from '@mui/material';
 import { makeStyles } from 'tss-react/mui';
-import { useTheme } from '@mui/material/styles';
-import LogoImage from './LogoImage';
 
 const useStyles = makeStyles()((theme) => ({
   root: {
     display: 'flex',
-    height: '100%',
+    minHeight: '100vh',
+    position: 'relative',
+    overflow: 'hidden',
+    backgroundColor: theme.palette.background.default,
   },
-  sidebar: {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    background: theme.palette.primary.main,
-    paddingBottom: theme.spacing(5),
-    width: theme.dimensions.sidebarWidth,
-    [theme.breakpoints.down('lg')]: {
-      width: theme.dimensions.sidebarWidthTablet,
-    },
-    [theme.breakpoints.down('sm')]: {
-      width: '0px',
-    },
-  },
-  paper: {
+  content: {
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
     flex: 1,
-    boxShadow: '-2px 0px 16px rgba(0, 0, 0, 0.25)',
-    [theme.breakpoints.up('lg')]: {
-      padding: theme.spacing(0, 25, 0, 0),
-    },
+    zIndex: 1,
+    padding: theme.spacing(3),
   },
-  form: {
-    maxWidth: theme.spacing(52),
-    padding: theme.spacing(5),
+  formContainer: {
+    maxWidth: '420px',
     width: '100%',
+    padding: theme.spacing(5),
+    borderRadius: '16px',
+    backgroundColor: theme.palette.background.paper,
+    border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : theme.palette.neutral.main}22`,
+    boxShadow: '0 12px 32px -12px rgba(5, 20, 80, 0.35)',
+    [theme.breakpoints.down('sm')]: {
+      padding: theme.spacing(4),
+    },
   },
 }));
 
 const LoginLayout = ({ children }) => {
   const { classes } = useStyles();
-  const theme = useTheme();
 
   return (
     <main className={classes.root}>
-      <div className={classes.sidebar}>
-        {!useMediaQuery(theme.breakpoints.down('lg')) && (
-          <LogoImage color={theme.palette.secondary.contrastText} />
-        )}
+      <div className={classes.content}>
+        <div className={classes.formContainer}>{children}</div>
       </div>
-      <Paper className={classes.paper}>
-        <form className={classes.form}>{children}</form>
-      </Paper>
     </main>
   );
 };
