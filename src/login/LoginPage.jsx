@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  useMediaQuery,
   Select,
   MenuItem,
   FormControl,
@@ -10,13 +9,17 @@ import {
   Snackbar,
   IconButton,
   Tooltip,
+  Box,
+  InputAdornment,
+  Typography,
 } from '@mui/material';
 import CountryFlag from 'react-country-flag';
 import { makeStyles } from 'tss-react/mui';
 import CloseIcon from '@mui/icons-material/Close';
 import VpnLockIcon from '@mui/icons-material/VpnLock';
 import QrCode2Icon from '@mui/icons-material/QrCode2';
-import { useTheme } from '@mui/material/styles';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { sessionActions } from '../store';
@@ -29,10 +32,9 @@ import {
   nativeEnvironment,
   nativePostMessage,
 } from '../common/components/NativeInterface';
-import LogoImage from './LogoImage';
 import { useCatch } from '../reactHelper';
 import QrCodeDialog from '../common/components/QrCodeDialog';
-import PasswordField from '../common/components/PasswordField';
+import fetchOrThrow from '../common/util/fetchOrThrow';
 
 const useStyles = makeStyles()((theme) => ({
   options: {
@@ -42,11 +44,12 @@ const useStyles = makeStyles()((theme) => ({
     display: 'flex',
     flexDirection: 'row',
     gap: theme.spacing(1),
+    zIndex: 2,
   },
   container: {
     display: 'flex',
     flexDirection: 'column',
-    gap: theme.spacing(2),
+    gap: theme.spacing(3),
   },
   extraContainer: {
     display: 'flex',
@@ -55,14 +58,104 @@ const useStyles = makeStyles()((theme) => ({
     gap: theme.spacing(4),
     marginTop: theme.spacing(2),
   },
-  registerButton: {
-    minWidth: 'unset',
-  },
   link: {
     cursor: 'pointer',
+    color: theme.palette.neutral.main,
+    transition: 'color 0.2s',
+    '&:hover': {
+      color: theme.palette.secondary.main,
+    },
   },
-  flag: {
-    marginRight: theme.spacing(1),
+  logoContainer: {
+    textAlign: 'center',
+    marginBottom: theme.spacing(1),
+  },
+  logoText: {
+    fontFamily: '"Manrope", sans-serif',
+    fontWeight: 800,
+    fontSize: '2.5rem',
+    color: theme.palette.text.primary,
+    letterSpacing: '-0.01em',
+    lineHeight: 1.2,
+  },
+  subtitle: {
+    color: theme.palette.neutral.main,
+    fontSize: '0.85rem',
+    marginTop: theme.spacing(0.5),
+    fontWeight: 600,
+    textTransform: 'uppercase',
+    letterSpacing: '0.1em',
+  },
+  textField: {
+    '& .MuiOutlinedInput-root': {
+      color: theme.palette.text.primary,
+      backgroundColor: theme.palette.background.paper,
+      borderRadius: '8px',
+      '& fieldset': {
+        borderColor: `${theme.palette.neutral.main}44`,
+        transition: 'border-color 0.2s',
+      },
+      '&:hover fieldset': {
+        borderColor: `${theme.palette.neutral.main}88`,
+      },
+      '&.Mui-focused fieldset': {
+        borderColor: theme.palette.secondary.main,
+        borderWidth: '2px',
+      },
+    },
+    '& .MuiInputLabel-root': {
+      color: theme.palette.neutral.main,
+      '&.Mui-focused': {
+        color: theme.palette.secondary.main,
+      },
+    },
+    '& .MuiIconButton-root': {
+      color: theme.palette.neutral.main,
+    },
+  },
+  loginButton: {
+    marginTop: theme.spacing(1),
+    padding: theme.spacing(1.5),
+    borderRadius: '8px',
+    backgroundColor: theme.palette.secondary.main,
+    color: theme.palette.secondary.contrastText,
+    fontWeight: 700,
+    fontSize: '1rem',
+    textTransform: 'none',
+    transition: 'background-color 0.2s',
+    '&:hover': {
+      backgroundColor: theme.palette.secondary.dark,
+    },
+    '&:disabled': {
+      backgroundColor: `${theme.palette.secondary.main}55`,
+      color: `${theme.palette.secondary.contrastText}88`,
+    },
+  },
+  selectFormControl: {
+    '& .MuiOutlinedInput-root': {
+      color: theme.palette.text.primary,
+      backgroundColor: theme.palette.background.paper,
+      '& fieldset': {
+        borderColor: `${theme.palette.neutral.main}44`,
+      },
+      '&:hover fieldset': {
+        borderColor: `${theme.palette.neutral.main}88`,
+      },
+      '&.Mui-focused fieldset': {
+        borderColor: theme.palette.secondary.main,
+      },
+    },
+    '& .MuiSvgIcon-root': {
+      color: theme.palette.neutral.main,
+    },
+  },
+  iconButton: {
+    color: theme.palette.neutral.main,
+    backgroundColor: theme.palette.background.paper,
+    '&:hover': {
+      backgroundColor: `${theme.palette.neutral.main}22`,
+      color: theme.palette.text.primary,
+    },
   },
 }));
 
@@ -70,7 +163,6 @@ const LoginPage = () => {
   const { classes } = useStyles();
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const theme = useTheme();
   const t = useTranslation();
 
   const { languages, language, setLocalLanguage } = useLocalization();
@@ -85,6 +177,7 @@ const LoginPage = () => {
   const [email, setEmail] = usePersistedState('loginEmail', '');
   const [password, setPassword] = useState('');
   const [code, setCode] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [showServerTooltip, setShowServerTooltip] = useState(false);
   const [showQr, setShowQr] = useState(false);
 
@@ -132,22 +225,18 @@ const LoginPage = () => {
   };
 
   const handleTokenLogin = useCatch(async (token) => {
-    const response = await fetch(`/api/session?token=${encodeURIComponent(token)}`);
-    if (response.ok) {
-      const user = await response.json();
-      dispatch(sessionActions.updateUser(user));
-      navigate('/');
-    } else if (response.status === 401) {
-      nativePostMessage('logout');
-    }
+    const response = await fetchOrThrow(`/api/session?token=${encodeURIComponent(token)}`);
+    const user = await response.json();
+    dispatch(sessionActions.updateUser(user));
+    navigate('/');
   });
-
-  const handleTokenLoginRef = useRef(handleTokenLogin);
-  handleTokenLoginRef.current = handleTokenLogin;
 
   const handleOpenIdLogin = () => {
     document.location = '/api/session/openid/auth';
   };
+
+  const handleTokenLoginRef = useRef(handleTokenLogin);
+  handleTokenLoginRef.current = handleTokenLogin;
 
   useEffect(() => nativePostMessage('authentication'), []);
 
@@ -168,7 +257,7 @@ const LoginPage = () => {
     <LoginLayout>
       <div className={classes.options}>
         {nativeEnvironment && changeEnabled && (
-          <IconButton color="primary" onClick={() => navigate('/change-server')}>
+          <IconButton className={classes.iconButton} onClick={() => navigate('/change-server')}>
             <Tooltip
               title={`${t('settingsServer')}: ${window.location.hostname}`}
               open={showServerTooltip}
@@ -179,18 +268,18 @@ const LoginPage = () => {
           </IconButton>
         )}
         {!nativeEnvironment && (
-          <IconButton color="primary" onClick={() => setShowQr(true)}>
+          <IconButton className={classes.iconButton} onClick={() => setShowQr(true)}>
             <QrCode2Icon />
           </IconButton>
         )}
         {languageEnabled && (
-          <FormControl>
+          <FormControl className={classes.selectFormControl} size="small">
             <Select value={language} onChange={(e) => setLocalLanguage(e.target.value)}>
               {languageList.map((it) => (
                 <MenuItem key={it.code} value={it.code}>
-                  <span className={classes.flag}>
+                  <Box component="span" sx={{ mr: 1 }}>
                     <CountryFlag countryCode={it.country} svg />
-                  </span>
+                  </Box>
                   {it.name}
                 </MenuItem>
               ))}
@@ -199,11 +288,16 @@ const LoginPage = () => {
         )}
       </div>
       <div className={classes.container}>
-        {useMediaQuery(theme.breakpoints.down('lg')) && (
-          <LogoImage color={theme.palette.primary.main} />
-        )}
         {!openIdForced && (
           <>
+            <Box className={classes.logoContainer}>
+              <Typography className={classes.logoText} component="h1">
+                URBUS
+              </Typography>
+              <Typography className={classes.subtitle}>
+                Cada vehículo, visible. Cada ruta, bajo control.
+              </Typography>
+            </Box>
             <TextField
               required
               error={failed}
@@ -214,16 +308,34 @@ const LoginPage = () => {
               autoFocus={!email}
               onChange={(e) => setEmail(e.target.value)}
               helperText={failed && 'Invalid username or password'}
+              className={classes.textField}
             />
-            <PasswordField
+            <TextField
               required
               error={failed}
               label={t('userPassword')}
               name="password"
               value={password}
+              type={showPassword ? 'text' : 'password'}
               autoComplete="current-password"
               autoFocus={!!email}
               onChange={(e) => setPassword(e.target.value)}
+              className={classes.textField}
+              slotProps={{
+                input: {
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        onClick={() => setShowPassword(!showPassword)}
+                        edge="end"
+                        size="small"
+                      >
+                        {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                },
+              }}
             />
             {codeEnabled && (
               <TextField
@@ -234,21 +346,34 @@ const LoginPage = () => {
                 value={code}
                 type="number"
                 onChange={(e) => setCode(e.target.value)}
+                className={classes.textField}
               />
             )}
             <Button
               onClick={handlePasswordLogin}
               type="submit"
               variant="contained"
-              color="secondary"
+              size="large"
               disabled={!email || !password || (codeEnabled && !code)}
+              className={classes.loginButton}
             >
               {t('loginLogin')}
             </Button>
           </>
         )}
         {openIdEnabled && (
-          <Button onClick={() => handleOpenIdLogin()} variant="contained" color="secondary">
+          <Button
+            onClick={() => handleOpenIdLogin()}
+            variant="outlined"
+            className={classes.loginButton}
+            sx={{
+              backgroundColor: 'transparent',
+              color: 'secondary.main',
+              border: 1,
+              borderColor: 'secondary.main',
+              '&:hover': { backgroundColor: 'secondary.main', opacity: 0.1 },
+            }}
+          >
             {t('loginOpenId')}
           </Button>
         )}

@@ -579,7 +579,6 @@
     "notificatorMail": "Ηλεκτρονικό ταχυδρομείο",
     "notificatorSms": "SMS",
     "notificatorFirebase": "Ειδοποίηση Push",
-    "notificatorTraccar": "Ειδοποίηση Push",
     "notificatorTelegram": "Telegram",
     "notificatorPushover": "Pushover",
     "notificatorWhatsapp": "WhatsApp",

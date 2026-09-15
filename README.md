@@ -1,15 +1,10 @@
-# [Traccar Web Interface](https://www.traccar.org)
+# URBUS Tracker Web Interface
 
 ## Overview
 
-Traccar is open source server for various GPS tracking devices. This repository contains web interface for the Traccar platform. For back-end checkout [main Traccar repository](https://github.com/tananaev/traccar).
+This is the web interface for the URBUS Tracker GPS tracking platform. For the back-end, see the repository root.
 
-The app uses React, Material UI and MapLibre. For more information on how to build it please check the [web app documentation](https://www.traccar.org/build-web-app/).
-
-## Team
-
-- Anton Tananaev ([anton@traccar.org](mailto:anton@traccar.org))
-- Andrey Kunitsyn ([andrey@traccar.org](mailto:andrey@traccar.org))
+The app uses React, Material UI, Redux Toolkit, and MapLibre. Run `npm ci && npm run build` to build it, or `npm run dev` for local development.
 
 ## License
 
@@ -26,3 +21,5 @@ The app uses React, Material UI and MapLibre. For more information on how to bui
     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
     See the License for the specific language governing permissions and
     limitations under the License.
+
+See the root `NOTICE` file for third-party attribution required by the license.

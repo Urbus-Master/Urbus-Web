@@ -41,10 +41,22 @@ const useStyles = makeStyles()((theme) => ({
   header: {
     pointerEvents: 'auto',
     zIndex: 6,
+    borderRadius: '12px',
+    overflow: 'hidden',
+    backdropFilter: 'blur(16px)',
+    backgroundColor: `${theme.palette.background.paper}cc`,
+    border: `1px solid ${theme.palette.neutral.main}22`,
+    marginBottom: theme.spacing(2),
   },
   footer: {
     pointerEvents: 'auto',
     zIndex: 5,
+    marginTop: theme.spacing(2),
+    borderRadius: '12px',
+    backdropFilter: 'blur(16px)',
+    backgroundColor: `${theme.palette.background.paper}cc`,
+    border: `1px solid ${theme.palette.neutral.main}22`,
+    overflow: 'hidden',
   },
   middle: {
     flex: 1,
@@ -61,6 +73,11 @@ const useStyles = makeStyles()((theme) => ({
     zIndex: 4,
     display: 'flex',
     minHeight: 0,
+    borderRadius: '12px',
+    overflow: 'hidden',
+    backdropFilter: 'blur(16px)',
+    backgroundColor: `${theme.palette.background.paper}cc`,
+    border: `1px solid ${theme.palette.neutral.main}22`,
   },
 }));
 

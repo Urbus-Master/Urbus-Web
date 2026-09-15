@@ -579,7 +579,6 @@
     "notificatorMail": "Sähköposti",
     "notificatorSms": "Tekstiviesti",
     "notificatorFirebase": "Ponnahdusilmoitus",
-    "notificatorTraccar": "Ponnahdusilmoitus",
     "notificatorTelegram": "Telegram",
     "notificatorPushover": "Pushover",
     "notificatorWhatsapp": "WhatsApp",

@@ -4,8 +4,8 @@ import { CacheProvider } from '@emotion/react';
 import createCache from '@emotion/cache';
 import { prefixer } from 'stylis';
 import rtlPlugin from 'stylis-plugin-rtl';
-import theme from './common/theme';
-import { useLocalization } from './common/components/LocalizationProvider';
+import theme from '../common/theme';
+import { useLocalization } from '../common/components/LocalizationProvider';
 
 const cache = {
   ltr: createCache({

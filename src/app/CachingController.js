@@ -5,9 +5,9 @@ import {
   driversActions,
   maintenancesActions,
   calendarsActions,
-} from './store';
-import { useAsyncTask } from './reactHelper';
-import fetchOrThrow from './common/util/fetchOrThrow';
+} from '../store';
+import { useAsyncTask } from '../reactHelper';
+import fetchOrThrow from '../common/util/fetchOrThrow';
 
 const CachingController = () => {
   const authenticated = useSelector((state) => !!state.session.user);

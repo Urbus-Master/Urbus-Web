@@ -1,17 +1,18 @@
+import { Suspense } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useMediaQuery, useTheme } from '@mui/material';
 import { makeStyles } from 'tss-react/mui';
-import BottomMenu from './common/components/BottomMenu';
+import BottomMenu from '../common/components/BottomMenu';
 import SocketController from './SocketController';
 import CachingController from './CachingController';
-import { useCatch, useAsyncTask } from './reactHelper';
-import { sessionActions } from './store';
+import { useCatch, useAsyncTask } from '../reactHelper';
+import { sessionActions } from '../store';
 import UpdateController from './UpdateController';
-import MotionController from './main/MotionController';
-import TermsDialog from './common/components/TermsDialog';
-import Loader from './common/components/Loader';
-import fetchOrThrow from './common/util/fetchOrThrow';
+import MotionController from '../main/MotionController';
+import TermsDialog from '../common/components/TermsDialog';
+import Loader from '../common/components/Loader';
+import fetchOrThrow from '../common/util/fetchOrThrow';
 
 const useStyles = makeStyles()(() => ({
   page: {
@@ -79,7 +80,9 @@ const App = () => {
       <UpdateController />
       <MotionController />
       <div className={classes.page}>
-        <Outlet />
+        <Suspense fallback={<Loader />}>
+          <Outlet />
+        </Suspense>
       </div>
       {!desktop && (
         <div className={classes.menu}>

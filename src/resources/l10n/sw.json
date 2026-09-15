@@ -579,7 +579,6 @@
     "notificatorMail": "Email",
     "notificatorSms": "SMS",
     "notificatorFirebase": "Push Notification",
-    "notificatorTraccar": "Push Notification",
     "notificatorTelegram": "Telegram",
     "notificatorPushover": "Sukuma juu",
     "notificatorWhatsapp": "WhatsApp",

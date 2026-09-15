@@ -579,7 +579,6 @@
     "notificatorMail": "بريد إلكتروني",
     "notificatorSms": "رسائل قصيرة",
     "notificatorFirebase": "إشعارات الدفع",
-    "notificatorTraccar": "إشعارات الدفع",
     "notificatorTelegram": "تيليغرام",
     "notificatorPushover": "Pushover",
     "notificatorWhatsapp": "WhatsApp",

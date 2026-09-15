@@ -579,7 +579,6 @@
     "notificatorMail": "Email",
     "notificatorSms": "پیامک",
     "notificatorFirebase": "Push Notification",
-    "notificatorTraccar": "Push Notification",
     "notificatorTelegram": "تلگرام",
     "notificatorPushover": "پوش آور",
     "notificatorWhatsapp": "WhatsApp",

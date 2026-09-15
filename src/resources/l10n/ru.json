@@ -579,7 +579,6 @@
     "notificatorMail": "Email",
     "notificatorSms": "СМС",
     "notificatorFirebase": "Push Уведомления Firebase",
-    "notificatorTraccar": "Push Уведомления Urbus",
     "notificatorTelegram": "Телеграмм",
     "notificatorPushover": "Нажатие",
     "notificatorWhatsapp": "WhatsApp",

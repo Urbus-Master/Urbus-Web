@@ -579,7 +579,6 @@
     "notificatorMail": "電子郵件",
     "notificatorSms": "簡訊",
     "notificatorFirebase": "推播通知",
-    "notificatorTraccar": "推播通知",
     "notificatorTelegram": "Telegram",
     "notificatorPushover": "Pushover",
     "notificatorWhatsapp": "WhatsApp",
