@@ -14,7 +14,7 @@ beforeEach(() => {
 
 describe('DriversPage', () => {
   it('lists drivers fetched from the API', async () => {
-    renderWithProviders(<DriversPage />);
+    await renderWithProviders(<DriversPage />);
     await waitFor(() => expect(screen.getByText('Jane Doe')).toBeInTheDocument());
     expect(screen.getByText('D-100')).toBeInTheDocument();
   });

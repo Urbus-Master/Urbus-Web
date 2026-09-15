@@ -11,8 +11,8 @@ beforeEach(() => {
 });
 
 describe('StatisticsPage', () => {
-  it('renders the report table headers', () => {
-    renderWithProviders(<StatisticsPage />);
+  it('renders the report table headers', async () => {
+    await renderWithProviders(<StatisticsPage />);
     expect(screen.getByRole('table')).toBeInTheDocument();
     expect(screen.getAllByRole('columnheader').length).toBeGreaterThan(0);
   });

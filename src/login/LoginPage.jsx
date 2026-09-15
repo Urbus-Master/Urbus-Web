@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Select,
   MenuItem,
@@ -13,7 +13,7 @@ import {
   InputAdornment,
   Typography,
 } from '@mui/material';
-import ReactCountryFlag from 'react-country-flag';
+import CountryFlag from 'react-country-flag';
 import { makeStyles } from 'tss-react/mui';
 import CloseIcon from '@mui/icons-material/Close';
 import VpnLockIcon from '@mui/icons-material/VpnLock';
@@ -235,10 +235,13 @@ const LoginPage = () => {
     document.location = '/api/session/openid/auth';
   };
 
+  const handleTokenLoginRef = useRef(handleTokenLogin);
+  handleTokenLoginRef.current = handleTokenLogin;
+
   useEffect(() => nativePostMessage('authentication'), []);
 
   useEffect(() => {
-    const listener = (token) => handleTokenLogin(token);
+    const listener = (token) => handleTokenLoginRef.current(token);
     handleLoginTokenListeners.add(listener);
     return () => handleLoginTokenListeners.delete(listener);
   }, []);
@@ -275,7 +278,7 @@ const LoginPage = () => {
               {languageList.map((it) => (
                 <MenuItem key={it.code} value={it.code}>
                   <Box component="span" sx={{ mr: 1 }}>
-                    <ReactCountryFlag countryCode={it.country} svg />
+                    <CountryFlag countryCode={it.country} svg />
                   </Box>
                   {it.name}
                 </MenuItem>

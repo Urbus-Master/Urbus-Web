@@ -1,7 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import { renderWithProviders, baseState } from '../testUtils';
 import DeviceRow from './DeviceRow';
+
+vi.mock('../map/core/MapView', () => ({ map: { coordinateSystem: null } }));
 
 const device = {
   id: 1,
@@ -14,8 +16,8 @@ const device = {
 };
 
 describe('DeviceRow', () => {
-  it('renders a device name in the list', () => {
-    renderWithProviders(<DeviceRow devices={[device]} index={0} style={{}} />, {
+  it('renders a device name in the list', async () => {
+    await renderWithProviders(<DeviceRow devices={[device]} index={0} style={{}} />, {
       preloadedState: {
         ...baseState,
         devices: { items: { [device.id]: device } },

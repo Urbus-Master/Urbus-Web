@@ -1,3 +1,4 @@
+import { act } from 'react';
 import { configureStore, combineReducers } from '@reduxjs/toolkit';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
@@ -40,11 +41,11 @@ export const baseState = {
   },
 };
 
-export function renderWithProviders(ui, { preloadedState = baseState, route = '/' } = {}) {
+export async function renderWithProviders(ui, { preloadedState = baseState, route = '/' } = {}) {
   const store = configureStore({ reducer, preloadedState });
-  return {
-    store,
-    ...render(
+  let result;
+  await act(async () => {
+    result = render(
       <Provider store={store}>
         <LocalizationProvider>
           <AppThemeProvider>
@@ -52,6 +53,7 @@ export function renderWithProviders(ui, { preloadedState = baseState, route = '/
           </AppThemeProvider>
         </LocalizationProvider>
       </Provider>,
-    ),
-  };
+    );
+  });
+  return { store, ...result };
 }
